@@ -1,0 +1,15 @@
+package com.weg.provaapi.MariaEduardaZabel.service;
+
+import org.springframework.stereotype.Service;
+
+import com.weg.provaapi.MariaEduardaZabel.repositoy.CategoriaRepository;
+
+import lombok.RequiredArgsConstructor;
+
+@Service
+@RequiredArgsConstructor
+public class CategoriaService {
+
+    private final CategoriaRepository repository;
+
+}

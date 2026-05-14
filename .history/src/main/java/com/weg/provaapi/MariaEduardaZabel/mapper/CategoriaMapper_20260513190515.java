@@ -1,0 +1,12 @@
+package com.weg.provaapi.MariaEduardaZabel.mapper;
+
+import org.springframework.stereotype.Component;
+
+import com.weg.provaapi.MariaEduardaZabel.model.Categoria;
+
+@Component
+public class CategoriaMapper {
+
+    public Categoria 
+
+}

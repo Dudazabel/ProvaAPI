@@ -1,0 +1,5 @@
+package com.weg.provaapi.MariaEduardaZabel.projection;
+
+public interface RelatorioSimplificdo {
+
+}

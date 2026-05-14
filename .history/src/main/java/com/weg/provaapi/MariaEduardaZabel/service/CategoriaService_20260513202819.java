@@ -1,0 +1,41 @@
+package com.weg.provaapi.MariaEduardaZabel.service;
+
+import java.util.List;
+
+import org.springframework.stereotype.Service;
+
+import com.weg.provaapi.MariaEduardaZabel.dto.categoria.CategoriaRequestDTO;
+import com.weg.provaapi.MariaEduardaZabel.dto.categoria.CategoriaResponseDTO;
+import com.weg.provaapi.MariaEduardaZabel.mapper.CategoriaMapper;
+import com.weg.provaapi.MariaEduardaZabel.model.Categoria;
+import com.weg.provaapi.MariaEduardaZabel.repositoy.CategoriaRepository;
+
+import lombok.RequiredArgsConstructor;
+
+@Service
+@RequiredArgsConstructor
+public class CategoriaService {
+
+    private final CategoriaRepository repository;
+    private final CategoriaMapper mapper;
+
+    public CategoriaResponseDTO cadastrarCategoria(CategoriaRequestDTO categoria){
+        Categoria categoriaSalva = mapper.toEntity(categoria);
+        return mapper.toDTO(repository.save(categoriaSalva));
+    }
+
+    public List<CategoriaResponseDTO> listarCategoria(){
+        return mapper.toDTOList(repository.findAll());
+    }
+
+    public CategoriaResponseDTO buscarCategoria(Long id){
+        return mapper.toDTO(repository.findById(id)
+            .orElseThrow(() -> new RuntimeException("Categoria não encontrada!")));
+    }
+
+    public CategoriaResponseDTO atualizarCategoria(Long id, CategoriaResponseDTO categoria){
+        repository.findById(id)
+            .orElseThrow()
+    }
+
+}

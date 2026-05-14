@@ -1,0 +1,22 @@
+package com.weg.provaapi.MariaEduardaZabel.mapper;
+
+import com.weg.provaapi.MariaEduardaZabel.dto.produto.ProdutoRequestDTO;
+import com.weg.provaapi.MariaEduardaZabel.dto.produto.ProdutoResponseDTO;
+import com.weg.provaapi.MariaEduardaZabel.model.Produto;
+
+public class ProdutoMapper {
+
+    public Produto toEntity(ProdutoRequestDTO produto){
+        return new Produto(
+            produto.nome(), 
+            produto.descricao(), 
+            produto.preco(), 
+            produto.dataCadastro());
+            produto.categoriaId()
+    }
+
+    public ProdutoResponseDTO toDTO(Produto produto){
+
+    }
+
+}

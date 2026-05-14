@@ -1,0 +1,19 @@
+package com.weg.provaapi.MariaEduardaZabel.service;
+
+import org.springframework.stereotype.Service;
+
+import com.weg.provaapi.MariaEduardaZabel.mapper.ProdutoMapper;
+import com.weg.provaapi.MariaEduardaZabel.repositoy.ProdutoRepository;
+
+import lombok.RequiredArgsConstructor;
+
+@Service
+@RequiredArgsConstructor
+public interface ProdutoService {
+
+    private final ProdutoRepository repository;
+    private final ProdutoMapper mapper;
+
+    
+
+}

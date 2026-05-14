@@ -1,0 +1,22 @@
+package com.weg.provaapi.MariaEduardaZabel.controller;
+
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.weg.provaapi.MariaEduardaZabel.dto.categoria.CategoriaResponseDTO;
+import com.weg.provaapi.MariaEduardaZabel.service.CategoriaService;
+
+import lombok.RequiredArgsConstructor;
+
+@RestController
+@RequiredArgsConstructor
+@RequestMapping("/api/categoria")
+public class CategoriaController {
+
+    private final CategoriaService service;
+
+    @PostMapping
+    public ResponseEntity<CategoriaResponseDTO> 
+}

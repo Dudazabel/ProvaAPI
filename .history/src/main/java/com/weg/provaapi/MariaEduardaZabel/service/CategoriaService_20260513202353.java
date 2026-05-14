@@ -1,0 +1,24 @@
+package com.weg.provaapi.MariaEduardaZabel.service;
+
+import org.springframework.stereotype.Service;
+
+import com.weg.provaapi.MariaEduardaZabel.dto.categoria.CategoriaRequestDTO;
+import com.weg.provaapi.MariaEduardaZabel.dto.categoria.CategoriaResponseDTO;
+import com.weg.provaapi.MariaEduardaZabel.mapper.CategoriaMapper;
+import com.weg.provaapi.MariaEduardaZabel.model.Categoria;
+import com.weg.provaapi.MariaEduardaZabel.repositoy.CategoriaRepository;
+
+import lombok.RequiredArgsConstructor;
+
+@Service
+@RequiredArgsConstructor
+public class CategoriaService {
+
+    private final CategoriaRepository repository;
+    private final CategoriaMapper mapper;
+
+    public CategoriaResponseDTO cadastrarCategoria(CategoriaRequestDTO categoria){
+        Categoria categoriaSalva = mapper.toEntity(categoria;)
+    }
+
+}
