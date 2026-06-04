@@ -2,6 +2,7 @@ package com.weg.provaapi.MariaEduardaZabel.controller;
 
 import java.util.List;
 
+import com.weg.provaapi.MariaEduardaZabel.dto.produto.ProdutoResponseDTO;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -42,7 +43,12 @@ public class CategoriaController {
         return ResponseEntity.ok(service.buscarCategoria(id));
     }
 
-    @PutMapping("/[id}")
+    @GetMapping("/categoria/{id}")
+    public ResponseEntity<List<ProdutoResponseDTO>> buscarPorCategoria(@PathVariable Long id){
+        return ResponseEntity.ok(service.buscarProdutoPorCategoria(id));
+    }
+
+    @PutMapping("/{id}")
     public ResponseEntity<CategoriaResponseDTO> atualizarCategoria(@Valid @PathVariable Long id, @RequestBody CategoriaRequestDTO categoria){
         return ResponseEntity.ok(service.atualizarCategoria(id, categoria));
     }

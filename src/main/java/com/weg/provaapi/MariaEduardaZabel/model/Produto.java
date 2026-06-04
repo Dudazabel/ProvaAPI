@@ -38,16 +38,16 @@ public class Produto {
     @Column(nullable = false)
     private BigDecimal preco;
 
-    @CreatedDate
+    @Column(nullable = false, updatable = false)
     private LocalDate dataCadastro;
 
     @ManyToOne
     private Categoria categoria;
 
-    public Produto(String nome, String descricao, BigDecimal preco, LocalDate dataCadastro) {
+    public Produto(String nome, String descricao, BigDecimal preco, Categoria categoria) {
         this.nome = nome;
         this.descricao = descricao;
         this.preco = preco;
-        this.dataCadastro = dataCadastro;
+        this.categoria = categoria;
     }
 }

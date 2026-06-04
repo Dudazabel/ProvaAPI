@@ -1,5 +1,6 @@
 package com.weg.provaapi.MariaEduardaZabel.service;
 
+import java.time.LocalDate;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
@@ -24,12 +25,12 @@ public class ProdutoService {
     private final ProdutoMapper mapper;
 
     public ProdutoResponseDTO cadastrarProduto(ProdutoRequestDTO produto){
+        Produto produtoSalvo = mapper.toEntity(produto);
 
-        Categoria categoria = categoriaRepository.findById(produto.categoriaId())
+        categoriaRepository.findById(produto.categoriaId())
             .orElseThrow(() -> new RuntimeException("Categoria não existe!"));
 
-        Produto produtoSalvo = mapper.toEntity(produto);
-        produtoSalvo.setCategoria(categoria);
+        produtoSalvo.setDataCadastro(LocalDate.now());
         return mapper.toDTO(repository.save(produtoSalvo));
     }
 
@@ -44,10 +45,6 @@ public class ProdutoService {
 
     public List<RelatorioSimplificado> buscarRelatorioProdutoECategoria(){
         return repository.buscarRelatorio();
-    }
-
-    public List<ProdutoResponseDTO> buscarProdutoPorCategoria(Long idCategoria){
-        return mapper.toDTOList(repository.buscarProdutosPorCategoria(idCategoria));
     }
 
     public ProdutoResponseDTO atualizarProdutos(Long id, ProdutoRequestDTO produto){

@@ -2,6 +2,8 @@ package com.weg.provaapi.MariaEduardaZabel.mapper;
 
 import java.util.List;
 
+import com.weg.provaapi.MariaEduardaZabel.dto.categoria.CategoriaResponseDTO;
+import com.weg.provaapi.MariaEduardaZabel.model.Categoria;
 import org.springframework.stereotype.Component;
 
 import com.weg.provaapi.MariaEduardaZabel.dto.produto.ProdutoRequestDTO;
@@ -16,7 +18,7 @@ public class ProdutoMapper {
             produto.nome(), 
             produto.descricao(), 
             produto.preco(), 
-            produto.dataCadastro());
+            new Categoria(produto.categoriaId()));
     }
 
     public ProdutoResponseDTO toDTO(Produto produto){
@@ -25,7 +27,8 @@ public class ProdutoMapper {
             produto.getNome(), 
             produto.getDescricao(), 
             produto.getPreco(), 
-            produto.getDataCadastro());
+            produto.getDataCadastro(),
+            new CategoriaResponseDTO(produto.getCategoria().getId(), produto.getCategoria().getNome()));
     }
 
     public List<ProdutoResponseDTO> toDTOList(List<Produto> produtos){

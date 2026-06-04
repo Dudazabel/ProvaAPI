@@ -43,11 +43,6 @@ public class ProdutoController {
         return ResponseEntity.ok(service.listarProdutos());
     }
 
-    @GetMapping("/categoria/{id}")
-    public ResponseEntity<List<ProdutoResponseDTO>> buscarPorCategoria(@PathVariable Long id){
-        return ResponseEntity.ok(service.buscarProdutoPorCategoria(id));
-    }
-
     @GetMapping("/relatorio")
     public ResponseEntity<List<RelatorioSimplificado>> buscarRelatorioSimplificado(){
         return ResponseEntity.ok(service.buscarRelatorioProdutoECategoria());

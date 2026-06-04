@@ -13,16 +13,13 @@ import com.weg.provaapi.MariaEduardaZabel.projection.RelatorioSimplificado;
 @Repository
 public interface ProdutoRepository extends JpaRepository<Produto, Long>{
 
-    @Query("SELECT p FROM Produtos p WHERE p.categoria.id = :idCtegoria")
-    List<Produto> buscarProdutosPorCategoria(@Param("idCtegoria") Long idCategoria);
-
     @Query(value = """
-                SELECT p.nome, 
-                       p.preco, 
-                       c.nome 
-                FROM produtos p 
+                SELECT p.nome AS nomeProduto, 
+                       p.preco AS precoProduto, 
+                       c.nome AS nomeCategoria
+                FROM produto p 
                 JOIN categoria c
-                IN p.categoria_id = c.id
+                ON p.categoria_id = c.id
             """
             ,nativeQuery = true)
     List<RelatorioSimplificado> buscarRelatorio();

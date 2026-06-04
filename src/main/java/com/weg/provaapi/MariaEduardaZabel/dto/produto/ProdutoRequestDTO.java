@@ -13,7 +13,6 @@ public record ProdutoRequestDTO(
     String descricao,
     @NotNull
     BigDecimal preco,
-    LocalDate dataCadastro,
     @NotNull
     Long categoriaId
 ) {
